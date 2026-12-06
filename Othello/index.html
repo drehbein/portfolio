@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Othello</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js"></script>
+</head>
+
+<body>
+  <div id="globalOuterWrapper">
+    <div id="globalInnerWrapper">
+      <header>
+        <h1 id="title">Othello</h1>
+      </header>
+
+      <div id="colorSelection" class="setup">
+        <h2>Choose Your Color:</h2>
+        <div id="colorChoices">
+          <label>
+            <div id="black"></div>
+            <input type="radio" name="playerColor" data-player-is-black="true" checked>
+          </label>
+          <label>
+            <div id="white"></div>
+            <input type="radio" name="playerColor" data-player-is-black="false">
+          </label>
+        </div>
+      </div>
+
+      <div id="difficultyChoices" class="setup">
+        <h2>Bot Difficulty:</h2>
+        <label>
+          Easy
+          <input type="radio" name="difficulty" data-display-name="Easy" data-lookahead="0" data-score="0" data-mobility="0" data-stability="0" checked>
+        </label>
+
+        <label>
+          Medium
+          <input type="radio" name="difficulty" data-display-name="Medium" data-lookahead="1" data-score="1" data-mobility="0" data-stability="0">
+        </label>
+
+        <label>
+          Hard
+          <input type="radio" name="difficulty" data-display-name="Hard" data-lookahead="2" data-score="1" data-mobility="2" data-stability="0">
+        </label>
+
+        <label>
+          Impossible
+          <input type="radio" name="difficulty" data-display-name="Impossible" data-lookahead="4" data-score="1" data-mobility="2" data-stability="3">
+        </label>
+      </div>
+      <button id="start" class="setup">Start</button>
+      <div id="board" class="game hidden">
+        <ul id="cells">
+        </ul>
+      </div>
+      <div id="players" class="game hidden">
+        <div id="user">
+          <h2>User</h2>
+        </div>
+        <div id="bot">
+          <h2>Bot (<span id="difficulty"></span>)</h2>
+        </div>
+      </div>
+      <div id="stats" class="game hidden">
+        <div class="stat">
+          <h3 id="userScore"></h3>
+          <h3>Score</h3>
+          <h3 id="botScore"></h3>
+        </div>
+        <div class="stat">
+          <h3 id="userStability"></h3>
+          <h3>Stability</h3>
+          <h3 id="botStability"></h3>
+        </div>
+        <div class="stat">
+          <h3 id="userMobility"></h3>
+          <h3>Mobility</h3>
+          <h3 id="botMobility"></h3>
+        </div>
+      </div>
+      <button id="quit" class="game hidden">Quit</button>
+    </div>
+  </div>
+
+</body>
+
+</html>

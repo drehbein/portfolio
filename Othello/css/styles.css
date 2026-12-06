@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+ul {
+  padding-left: 0;
+}
+
+li {
+  list-style-type: none;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#globalOuterWrapper {
+  height: 100vh;
+  width: 100vw;
+  background-color: #474747;
+
+  #globalInnerWrapper {
+    position: relative;
+    height: 100%;
+    width: 30%;
+    margin: 0 auto;
+    padding: 1rem;
+    background-color: forestgreen;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    > * {
+      margin: 0.125rem;
+    }
+
+    #title {
+      text-align: center;
+    }
+
+    button#start,
+    button#quit {
+      width: 50%;
+      padding: 1rem;
+      font-size: large;
+      font-weight: bold;
+      letter-spacing: 0.1rem;
+      border-radius: 1rem;
+      color: azure;
+      background-color: #1f1f1f;
+    }
+  }
+}
+
+#colorSelection {
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  #colorChoices {
+    display: flex;
+    justify-content: space-evenly;
+
+    label {
+      display: block;
+      position: relative;
+      width: 5rem;
+      aspect-ratio: 1;
+
+      &:has(input:checked) div {
+        width: 80%;
+      }
+
+      div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transition: width 0.3s;
+
+        &#black {
+          background-color: #383838;
+          border: 3px solid black;
+        }
+
+        &#white {
+          background-color: white;
+          border: 3px solid darkgray;
+        }
+      }
+    }
+  }
+}
+
+
+#difficultyChoices {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+  align-items: center;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    margin: 0.125rem;
+    width: 75%;
+    border: 3px solid darkgreen;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    font-size: large;
+    transition: padding 0.3s,
+                width 0.3s,
+                box-shadow 0.3s,
+                background-color 0.3s;
+
+    &:has(input:checked) {
+      font-weight: bold;
+      padding: 1rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 5px rgb(255, 255, 255);
+      width: 80%;
+    }
+  }
+}
+
+#board {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+
+  #cells {
+    width: 100%;
+  }
+
+  .row {
+    display: flex;
+    width: 100%;
+
+    .cell {
+      position: relative;
+      width: 12.5%;
+      aspect-ratio: 1;
+      border: 2px solid darkgreen;
+      background-color: forestgreen;
+
+      .disc {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 75%;
+        width: 75%;
+        border: 3px solid transparent;
+        border-radius: 50%;
+      }
+    }
+
+    .cell.white .disc {
+      background-color: white;
+      border-color: darkgray;
+    }
+
+    .cell.black .disc {
+      background-color: #383838;
+      border-color: black;
+    }
+
+    .cell.legal .disc {
+      border-color: darkgray;
+    }
+
+    /* These should never happen */
+    .cell.black.white .disc {
+      background-color: yellow;
+    }
+
+    .cell.black.legal .disc {
+      background-color: blue;
+    }
+
+    .cell.white.legal .disc {
+      background-color: red;
+    }
+
+    .cell.black.white.legal .disc {
+      background-color: purple;
+    }
+  }
+}
+
+#players {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  #user,
+  #bot {
+    padding: 0.5rem;
+    border-radius: 1rem;
+
+    &.black {
+      background-color: #383838;
+      border: 3px solid black;
+      color: lightgray;
+    }
+
+    &.white {
+      background-color: white;
+      border: 3px solid darkgray;
+    }
+  }
+}
+
+#stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .stat {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0 5%;
+    }
+  }
+}
