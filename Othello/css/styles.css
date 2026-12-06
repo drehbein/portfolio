@@ -21,14 +21,17 @@ input[type="radio"] {
 }
 
 #globalOuterWrapper {
-  height: 100vh;
+  height: 100vh; /* Fallback for older browsers */
+  height: 100dvh;
   width: 100vw;
   background-color: #474747;
 
   #globalInnerWrapper {
     position: relative;
-    min-height: 100vh;
-    max-width: min(100%, 60vh);
+    min-height: 100vh; /* Fallback for older browsers */
+    min-height: 100dvh;
+    max-width: min(100%, 60vh); /* Fallback for older browsers */
+    max-width: min(100%, 60dvh);
     margin: 0 auto;
     padding: 1rem;
     background-color: forestgreen;
