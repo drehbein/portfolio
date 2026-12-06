@@ -50,13 +50,16 @@ input[type="radio"] {
 
     button#start,
     button#quit {
+      -webkit-appearance: none;
+      appearance: none;
       width: 50%;
       padding: 1rem;
-      font-size: large;
+      font-size: 1.125rem;
       font-weight: bold;
       letter-spacing: 0.1rem;
       border-radius: 1rem;
       color: azure;
+      background: none;
       background-color: #1f1f1f;
     }
   }
