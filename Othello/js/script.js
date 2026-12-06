@@ -96,7 +96,14 @@ async function updateGameBoard() {
     cell.classList.toggle('black', (blackDiscs & bit) !== 0n);
     cell.classList.toggle('legal', (legalMoves & bit) !== 0n && window.gameController.isUserTurn);
   });
-  await scheduler.yield();
+  await yieldToMain();
+}
+
+function yieldToMain() {
+  if (globalThis.scheduler?.yield) {
+    return scheduler.yield();
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 async function handleTurn() {
